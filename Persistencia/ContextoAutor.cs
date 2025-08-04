@@ -1,0 +1,25 @@
+﻿using Microsoft.EntityFrameworkCore;
+using Tienda.Microservicios.Autor.Api.Modelo;
+using Tienda.Microservicios.Autor.Modelo;
+
+namespace Tienda.Microservicios.Autor.Api.Persistencia
+{
+    public class ContextoAutor : DbContext
+    {
+        public ContextoAutor(DbContextOptions<ContextoAutor> options) : base(options)
+        {
+
+        }
+
+        public DbSet<AutorLibro> AutorLibros { get; set; }
+
+        public DbSet<GradoAcademico> GradosAcademicos { get; set; }
+
+        public DbSet<Usuario> Usuarios { get; set; }
+        public DbSet<RefreshToken> RefreshTokens
+        {
+            get; set;
+        }
+
+    }
+}
